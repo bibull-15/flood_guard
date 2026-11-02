@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'login_screen.dart';
 import 'home_screen.dart';
 import 'potensi_screen.dart';
 import 'evakuasi_screen.dart';
@@ -20,7 +21,7 @@ class FloodGuardApp extends StatelessWidget {
         scaffoldBackgroundColor: const Color(0xFFF7F9FC),
         fontFamily: 'Roboto',
       ),
-      home: const MainNavigationScreen(),
+      home: const LoginScreen(),
       debugShowCheckedModeBanner: false,
     );
   }
