@@ -15,7 +15,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: const Color(0xFFF7F9FC),
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
@@ -30,65 +30,93 @@ class _SettingsScreenState extends State<SettingsScreen> {
         centerTitle: true,
       ),
       body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
         child: Column(
           children: [
-            Container(
-              color: Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
-              width: double.infinity,
+            // Header Profil
+            Column(
+              children: [
+                CircleAvatar(
+                  radius: 36,
+                  backgroundColor: Colors.lightBlue.shade100,
+                  child: const Icon(Icons.person_outline, size: 40, color: Color(0xFF0088CC)),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Ahmad Warga',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1E293B)),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '+62 812 3456 7890',
+                  style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+                ),
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade200,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: const Text(
+                    'Edit Profil',
+                    style: TextStyle(color: Color(0xFF1E293B), fontSize: 12, fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+
+            // Section Pengaturan Akun
+            _buildSectionHeader('PENGATURAN AKUN'),
+            Card(
+              elevation: 0,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
               child: Column(
                 children: [
-                  CircleAvatar(
-                    radius: 36,
-                    backgroundColor: Colors.lightBlue.shade100,
-                    child: const Icon(Icons.person, size: 40, color: Color(0xFF0088CC)),
-                  ),
-                  const SizedBox(height: 12),
-                  const Text('Ahmad Warga', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 4),
-                  Text('+62 812 3456 7890', style: TextStyle(fontSize: 13, color: Colors.grey.shade600)),
-                  const SizedBox(height: 8),
-                  TextButton(
-                    onPressed: () {},
-                    child: const Text('Edit Profil', style: TextStyle(color: Color(0xFF0088CC), fontSize: 13)),
-                  )
+                  _buildListTile(Icons.lock_outline, 'Keamanan & Privasi', () {}, showDivider: true),
+                  _buildListTile(Icons.location_on_outlined, 'Alamat Tersimpan', () {}, showDivider: true),
+                  _buildListTile(Icons.language_outlined, 'Bahasa', () {}, showDivider: false),
                 ],
               ),
             ),
-            const SizedBox(height: 16),
-            _buildSectionHeader('PENGATURAN AKUN'),
-            _buildListTile(Icons.shield_outlined, 'Keamanan & Privasi', () {}),
-            _buildListTile(Icons.location_on_outlined, 'Alamat Tersimpan', () {}),
-            _buildListTile(Icons.language_outlined, 'Bahasa', () {}),
-            const SizedBox(height: 16),
+            const SizedBox(height: 20),
+
+            // Section Pengaturan Aplikasi
             _buildSectionHeader('PENGATURAN APLIKASI'),
-            Container(
-              color: Colors.white,
-              child: SwitchListTile(
-                value: _notifikasiPeringatan,
-                onChanged: (val) => setState(() => _notifikasiPeringatan = val),
-                secondary: const Icon(Icons.notifications_outlined, color: Color(0xFF0088CC)),
-                title: const Text('Notifikasi Peringatan', style: TextStyle(fontSize: 14)),
-                activeColor: const Color(0xFF0088CC),
+            Card(
+              elevation: 0,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              child: Column(
+                children: [
+                  SwitchListTile(
+                    value: _notifikasiPeringatan,
+                    onChanged: (val) => setState(() => _notifikasiPeringatan = val),
+                    secondary: const Icon(Icons.notifications_none_outlined, color: Color(0xFF0088CC)),
+                    title: const Text('Notifikasi Peringatan', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+                    activeColor: const Color(0xFF0088CC),
+                  ),
+                  const Divider(height: 1, indent: 56),
+                  SwitchListTile(
+                    value: _suaraSirine,
+                    onChanged: (val) => setState(() => _suaraSirine = val),
+                    secondary: const Icon(Icons.volume_up_outlined, color: Color(0xFF0088CC)),
+                    title: const Text('Suara Sirine', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+                    activeColor: const Color(0xFF0088CC),
+                  ),
+                  const Divider(height: 1, indent: 56),
+                  _buildListTile(Icons.palette_outlined, 'Tema Tampilan', () {}, showDivider: true),
+                  _buildListTile(Icons.help_outline, 'Bantuan & FAQ', () {}, showDivider: false),
+                ],
               ),
             ),
-            const Divider(height: 1),
-            Container(
-              color: Colors.white,
-              child: SwitchListTile(
-                value: _suaraSirine,
-                onChanged: (val) => setState(() => _suaraSirine = val),
-                secondary: const Icon(Icons.volume_up_outlined, color: Color(0xFF0088CC)),
-                title: const Text('Suara Sirine', style: TextStyle(fontSize: 14)),
-                activeColor: const Color(0xFF0088CC),
-              ),
-            ),
-            _buildListTile(Icons.palette_outlined, 'Tema Tampilan', () {}),
-            _buildListTile(Icons.help_outline, 'Bantuan & FAQ', () {}),
             const SizedBox(height: 24),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: OutlinedButton.icon(
+
+            // Tombol Keluar dari Akun
+            SizedBox(
+              width: double.infinity,
+              height: 48,
+              child: ElevatedButton.icon(
                 onPressed: () {
                   Navigator.pushAndRemoveUntil(
                     context,
@@ -96,16 +124,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     (route) => false,
                   );
                 },
-                icon: const Icon(Icons.logout, color: Colors.redAccent, size: 18),
-                label: const Text('Keluar dari Akun', style: TextStyle(color: Colors.redAccent, fontWeight: FontWeight.bold)),
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(double.infinity, 48),
-                  side: const BorderSide(color: Colors.redAccent),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                icon: const Icon(Icons.logout, color: Colors.red, size: 18),
+                label: const Text(
+                  'Keluar dari Akun',
+                  style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold, fontSize: 14),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFFFEE2E2),
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                 ),
               ),
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: 16),
+
+            // Version Info
+            Text(
+              'FloodGuard App v1.0',
+              style: TextStyle(color: Colors.grey.shade500, fontSize: 12, fontWeight: FontWeight.w500),
+            ),
+            const SizedBox(height: 24),
           ],
         ),
       ),
@@ -114,28 +152,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _buildSectionHeader(String title) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+      padding: const EdgeInsets.only(left: 4.0, bottom: 8.0),
       child: Align(
         alignment: Alignment.centerLeft,
-        child: Text(title, style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.grey.shade600)),
+        child: Text(
+          title,
+          style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.grey.shade600, letterSpacing: 0.5),
+        ),
       ),
     );
   }
 
-  Widget _buildListTile(IconData icon, String title, VoidCallback onTap) {
-    return Container(
-      color: Colors.white,
-      child: Column(
-        children: [
-          ListTile(
-            leading: Icon(icon, color: const Color(0xFF0088CC)),
-            title: Text(title, style: const TextStyle(fontSize: 14)),
-            trailing: const Icon(Icons.chevron_right, color: Colors.grey),
-            onTap: onTap,
-          ),
-          const Divider(height: 1, indent: 56),
-        ],
-      ),
+  Widget _buildListTile(IconData icon, String title, VoidCallback onTap, {required bool showDivider}) {
+    return Column(
+      children: [
+        ListTile(
+          leading: Icon(icon, color: const Color(0xFF0088CC)),
+          title: Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+          trailing: const Icon(Icons.chevron_right, color: Colors.grey, size: 20),
+          onTap: onTap,
+        ),
+        if (showDivider) const Divider(height: 1, indent: 56),
+      ],
     );
   }
 }
