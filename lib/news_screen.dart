@@ -94,7 +94,7 @@ class _NewsScreenState extends State<NewsScreen> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(20), color: Colors.grey.shade800,
                     image: const DecorationImage(image: NetworkImage('https://images.unsplash.com/photo-1547683905-f686c993aae5?q=80&w=600&auto=format&fit=crop'), fit: BoxFit.cover, colorFilter: ColorFilter.mode(Colors.black54, BlendMode.darken)),
-                    boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.2), blurRadius: 10, offset: const Offset(0, 5))]
+                    boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.2), blurRadius: 10, offset: const Offset(0, 5))]
                   ),
                   padding: const EdgeInsets.all(20),
                   child: Column(
@@ -130,7 +130,7 @@ class _NewsScreenState extends State<NewsScreen> {
   Widget _buildNewsItem({required String title, required String excerpt, required String time, String? iconOrImageUrl}) {
     return Container(
       margin: const EdgeInsets.only(bottom: 15), padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(15), border: Border.all(color: Colors.grey.shade100), boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.05), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 2))]),
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(15), border: Border.all(color: Colors.grey.shade100), boxShadow: [BoxShadow(color: Colors.grey.withValues(alpha: 0.05), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 2))]),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

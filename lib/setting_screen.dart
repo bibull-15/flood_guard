@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'login_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -14,6 +15,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final User? user = FirebaseAuth.instance.currentUser;
+    final String displayName = (user?.displayName != null && user!.displayName!.isNotEmpty)
+        ? user.displayName!
+        : 'Pengguna FloodGuard';
+    final String email = user?.email ?? 'Belum ada email';
+
     return Scaffold(
       backgroundColor: const Color(0xFFF7F9FC),
       appBar: AppBar(
@@ -33,7 +40,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
         child: Column(
           children: [
-            // Header Profil
+            // Header Profil (dinamis dari Firebase Auth)
             Column(
               children: [
                 CircleAvatar(
@@ -42,13 +49,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   child: const Icon(Icons.person_outline, size: 40, color: Color(0xFF0088CC)),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Ahmad Warga',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1E293B)),
+                Text(
+                  displayName,
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF1E293B)),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '+62 812 3456 7890',
+                  email,
                   style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
                 ),
                 const SizedBox(height: 10),
@@ -94,7 +101,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     onChanged: (val) => setState(() => _notifikasiPeringatan = val),
                     secondary: const Icon(Icons.notifications_none_outlined, color: Color(0xFF0088CC)),
                     title: const Text('Notifikasi Peringatan', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
-                    activeColor: const Color(0xFF0088CC),
+                    activeThumbColor: const Color(0xFF0088CC),
                   ),
                   const Divider(height: 1, indent: 56),
                   SwitchListTile(
@@ -102,7 +109,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     onChanged: (val) => setState(() => _suaraSirine = val),
                     secondary: const Icon(Icons.volume_up_outlined, color: Color(0xFF0088CC)),
                     title: const Text('Suara Sirine', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
-                    activeColor: const Color(0xFF0088CC),
+                    activeThumbColor: const Color(0xFF0088CC),
                   ),
                   const Divider(height: 1, indent: 56),
                   _buildListTile(Icons.palette_outlined, 'Tema Tampilan', () {}, showDivider: true),
@@ -112,17 +119,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: 24),
 
-            // Tombol Keluar dari Akun
+            // Tombol Keluar dari Akun (Logout Firebase)
             SizedBox(
               width: double.infinity,
               height: 48,
               child: ElevatedButton.icon(
-                onPressed: () {
-                  Navigator.pushAndRemoveUntil(
-                    context,
-                    MaterialPageRoute(builder: (context) => const LoginScreen()),
-                    (route) => false,
-                  );
+                onPressed: () async {
+                  await FirebaseAuth.instance.signOut();
+                  if (context.mounted) {
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(builder: (context) => const LoginScreen()),
+                      (route) => false,
+                    );
+                  }
                 },
                 icon: const Icon(Icons.logout, color: Colors.red, size: 18),
                 label: const Text(
